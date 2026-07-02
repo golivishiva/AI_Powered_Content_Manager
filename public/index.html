@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>AI Content Manager</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <h1>🧠 AI Content Manager</h1>
+    <p>Create, organize, and enhance your content with AI</p>
+  </header>
+
+  <main class="container">
+    <!-- Create / Generate Panel -->
+    <section class="panel">
+      <h2>New Content</h2>
+
+      <div class="ai-generate-box">
+        <input id="aiTopic" type="text" placeholder="Enter a topic for AI to write about..." />
+        <select id="aiTone">
+          <option value="neutral">Neutral</option>
+          <option value="friendly">Friendly</option>
+          <option value="professional">Professional</option>
+          <option value="witty">Witty</option>
+        </select>
+        <select id="aiLength">
+          <option value="short">Short</option>
+          <option value="medium" selected>Medium</option>
+          <option value="long">Long</option>
+        </select>
+        <button id="btnGenerate">✨ Generate with AI</button>
+      </div>
+
+      <form id="contentForm">
+        <input id="title" type="text" placeholder="Title" required />
+        <textarea id="body" rows="6" placeholder="Content body..." required></textarea>
+        <div class="form-row">
+          <input id="category" type="text" placeholder="Category (e.g. Blog, Marketing)" />
+          <select id="status">
+            <option value="draft">Draft</option>
+            <option value="published">Published</option>
+          </select>
+        </div>
+        <button type="submit">💾 Save Content</button>
+      </form>
+      <p id="statusMsg" class="status-msg"></p>
+    </section>
+
+    <!-- Content List -->
+    <section class="panel">
+      <h2>Your Content</h2>
+      <div class="filter-row">
+        <input id="searchBox" type="text" placeholder="Search content..." />
+        <select id="filterStatus">
+          <option value="">All statuses</option>
+          <option value="draft">Draft</option>
+          <option value="published">Published</option>
+        </select>
+      </div>
+      <div id="contentList" class="content-list">
+        <p class="empty-state">Loading content...</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Edit Modal -->
+  <div id="editModal" class="modal hidden">
+    <div class="modal-box">
+      <h2>Edit Content</h2>
+      <input id="editTitle" type="text" placeholder="Title" />
+      <textarea id="editBody" rows="8" placeholder="Content body..."></textarea>
+      <div class="form-row">
+        <input id="editCategory" type="text" placeholder="Category" />
+        <select id="editStatus">
+          <option value="draft">Draft</option>
+          <option value="published">Published</option>
+        </select>
+      </div>
+      <div id="editTags" class="tags"></div>
+      <div class="ai-actions">
+        <button id="btnImprove">🪄 Improve with AI</button>
+        <button id="btnSummarize">📝 Summarize + Tags</button>
+      </div>
+      <p id="editStatusMsg" class="status-msg"></p>
+      <div class="modal-buttons">
+        <button id="btnSaveEdit">Save Changes</button>
+        <button id="btnCloseModal" class="secondary">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
